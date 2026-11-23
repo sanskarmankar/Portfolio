@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overnight BTST on a basket of liquid stocks | Sanskar Mankar</title>
+<meta name="description" content="Overnight buy-today-sell-tomorrow strategy that takes its timing from Nifty and trades the ten most liquid stocks. 40.4% CAGR, Sharpe ~3.1, 9.9% max drawdown before costs; 29.1% CAGR at 0.03% per side.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Overnight BTST on a basket of liquid stocks">
+<meta property="og:description" content="Overnight buy-today-sell-tomorrow strategy that takes its timing from Nifty and trades the ten most liquid stocks. 40.4% CAGR, Sharpe ~3.1, 9.9% max drawdown before costs; 29.1% CAGR at 0.03% per side.">
+<meta property="og:url" content="https://sanskarmankar.github.io/Portfolio/project/project_7.html">
+<meta property="og:image" content="https://sanskarmankar.github.io/Portfolio/assets/img/chart-btst-stocks.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d13">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+ <div class="wrap">
+  <a class="brand" href="../index.html"><b>Sanskar Mankar</b><span>Quant Researcher</span></a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav" class="nav" aria-label="Main">
+   <a href="../project.html" aria-current="page">Projects</a>
+   <a href="../project/option-lab.html">Option Lab</a>
+   <a href="../index.html#journey">Journey</a>
+   <a href="../contact.html">Contact</a>
+   <a class="btn btn-primary btn-sm" href="../Sanskar_Mankar_Quant_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+<div class="p-hero">
+ <div class="wrap">
+  <a class="crumb" href="../project.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>All projects</a>
+  <div class="chips" style="margin-bottom:16px"><span class="chip accent"><span class=dot></span>Overnight · Long only</span><span class="chip">Nifty signal, stock basket</span><span class="chip">BTST</span></div>
+  <h1>Overnight BTST on a basket of liquid stocks</h1>
+  <p class="lead">The Nifty BTST idea, extended: when Nifty is in an uptrend into the afternoon, buy a basket of the ten most actively traded stocks and sell at the next morning's open. The edge is the overnight gap, so the system sits in cash on the other days.</p>
+  <div class="facts"><span>Signal <b>Nifty 50 hourly trend</b></span><span>Traded <b>Top 10 liquid F&O stocks</b></span><span>Style <b>Overnight, long only</b></span><span>Period <b>2019 – 2026</b></span><span>Trades <b>978</b></span></div>
+ </div>
+</div>
+
+<div class="wrap">
+ <figure class="card figure"><img src="../assets/img/chart-btst-stocks.webp" alt="Equity curve of the stock-basket BTST strategy on a log scale with drawdown panel, 2019 to 2026" width="1276" height="790" fetchpriority="high"><figcaption>Growth of 1 (log scale) before costs. Blue is the final rule (next-day 09:15 exit); red is the 09:20 exit test. Dashed line marks the out-of-sample start. Click to enlarge.</figcaption></figure>
+ <div class="big-metrics"><div class="card"><div class="v pos">40.4%</div><div class="k">CAGR</div><div class="s">Before costs</div></div><div class="card"><div class="v neg">−9.9%</div><div class="k">Max drawdown</div><div class="s">Before costs</div></div><div class="card"><div class="v ">~3.1</div><div class="k">Sharpe ratio</div><div class="s">Before costs</div></div><div class="card"><div class="v pos">63.5%</div><div class="k">Win rate</div><div class="s">978 trades</div></div></div>
+</div>
+
+<section style="padding-bottom:40px">
+ <div class="wrap two-col" style="align-items:start">
+  <div class="prose"><h2>Thesis</h2><p>Indian equities earn most of their return overnight. The Nifty BTST version proved that on the index. This version keeps the Nifty as the timing signal, because it was a better signal than the basket's own, but trades the most liquid stocks, which move more per night than the index.</p><p>One basket per day, a hard 1% protective stop on Nifty during the entry day, and an exit at the next open.</p></div>
+  <div class="prose"><h2>Out of sample and costs</h2><ul><li><b>Out of sample</b> (exits from mid-2024): +47.0% with a −3.9% drawdown.</li><li><b>With costs:</b> 29.1% CAGR at 0.03% per side, 22.1% at 0.05%. At 0.1% most of the return is gone.</li><li><b>Basket proxy:</b> figures use the stock basket, not option prices.</li></ul></div>
+ </div>
+</section>
+
+<section style="padding-top:0;padding-bottom:40px">
+ <div class="wrap">
+  <div class="card panel"><h3>How it can be traded</h3><p>I backtested the stock basket directly. The live plan is <b>in-the-money call options</b> on each name in one basket order, so the downside is capped at the premium and no overnight margin is needed. <b>Debit spreads</b> and <b>stock futures</b> are the alternatives, with the same cost trade-off as above: futures carry the full gap risk, and options pay spread and theta. Option prices were not backtested, so treat the option version as a plan, not a result.</p></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="section-head"><div><h2>Full statistics</h2><p>Backtest figures on the stock-basket proxy, before costs unless stated. Not live performance.</p></div></div>
+  <div class="stats "><div class="card"><h3>Performance</h3><dl><div class="row"><dt>CAGR</dt><dd>40.4%</dd></div><div class="row"><dt>Sharpe</dt><dd>~3.1</dd></div><div class="row"><dt>Max drawdown</dt><dd>−9.9%</dd></div><div class="row"><dt>Out of sample</dt><dd>+47.0% · DD −3.9%</dd></div></dl></div><div class="card"><h3>Trade efficiency</h3><dl><div class="row"><dt>Trades</dt><dd>978</dd></div><div class="row"><dt>Win rate</dt><dd>63.5%</dd></div><div class="row"><dt>Profit factor</dt><dd>2.14</dd></div><div class="row"><dt>Average trade</dt><dd>+0.25%</dd></div></dl></div><div class="card"><h3>Cost sensitivity</h3><dl><div class="row"><dt>0.03% per side</dt><dd>29.1% CAGR</dd></div><div class="row"><dt>0.05% per side</dt><dd>22.1% CAGR</dd></div><div class="row"><dt>0.10% per side</dt><dd>Most of the return gone</dd></div></dl></div></div>
+  <div style="margin-top:48px"><div class="pager"><a class="card" href="project_6.html"><small>← Previous</small><b>Opening-range breakout on the most active stocks</b></a><a class="card next" href="project_8.html"><small>Next →</small><b>Alpha portfolio: momentum that sits in cash</b></a></div></div>
+ </div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap">
+  <span>© 2026 Sanskar Mankar · Backtests are shown for research demonstration, not investment advice.</span>
+  <nav aria-label="Footer"><a href="../project.html">Projects</a><a href="../contact.html">Contact</a><a href="https://github.com/sanskarmankar" target="_blank" rel="noopener">GitHub</a><a href="../Sanskar_Mankar_Quant_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+ </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

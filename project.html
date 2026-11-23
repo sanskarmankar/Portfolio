@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Sanskar Mankar</title>
-<meta name="description" content="Quantitative research projects by Sanskar Mankar: Option Lab backtesting engine, Hawkes intraday momentum on NIFTY indices, overnight BTST drift and a BTC volatility strategy.">
+<meta name="description" content="Quantitative research projects by Sanskar Mankar: Option Lab backtesting engine, Hawkes intraday momentum on NIFTY indices, overnight BTST drift, a BTC volatility strategy, a cash-aware momentum portfolio, opening-range breakouts and trend following on Nifty.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects | Sanskar Mankar">
-<meta property="og:description" content="Option Lab, Hawkes intraday momentum on NIFTY indices, overnight BTST drift and a BTC volatility strategy.">
+<meta property="og:description" content="Option Lab, Hawkes intraday momentum on NIFTY indices, overnight BTST drift, a BTC volatility strategy, a cash-aware momentum portfolio, opening-range breakouts and trend following on Nifty.">
 <meta property="og:url" content="https://sanskarmankar.github.io/Portfolio/project.html">
 <meta property="og:image" content="https://sanskarmankar.github.io/Portfolio/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
  <div class="wrap">
   <div class="eyebrow">Research</div>
   <h1>Projects</h1>
-  <p class="lead">One research tool and four strategies. Each page covers the thesis, the method, how I'd trade it and the full backtest statistics.</p>
+  <p class="lead">One research tool and eight strategies. Each page covers the thesis, the method, how I'd trade it and the full backtest statistics.</p>
  </div>
 </div>
 
@@ -72,6 +72,19 @@
      <div class="metric"><div class="v">3.83</div><div class="k">Sharpe</div></div>
      <div class="metric"><div class="v neg">−4.2%</div><div class="k">Max DD</div></div>
      <div class="metric"><div class="v">2,325</div><div class="k">Trades</div></div>
+    </div>
+    <div class="foot"><span class="link-arrow">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></div>
+   </div>
+  </a>
+
+  <a class="card feature" href="project/project_8.html">
+   <div class="media"><img src="assets/img/chart-alpha.webp" alt="Log-scale equity curve of the Alpha momentum portfolio against equal-weight stocks and NIFTY 50" width="1430" height="990" loading="lazy"></div>
+   <div class="body">
+    <div class="chips"><span class="chip accent"><span class="dot"></span>Positional · Long only</span><span class="chip">NSE stocks</span></div>
+    <h3>Alpha portfolio: momentum that sits in cash</h3>
+    <p>Ten momentum leaders, held only while the market is trending. When it is not, the portfolio sits in cash, then re-enters once stocks regain momentum. Invested about 58% of the time.</p>
+    <div class="metrics">
+     <div class="metric"><div class="v pos">38.1%</div><div class="k">CAGR, zero cost</div></div><div class="metric"><div class="v ">1.92</div><div class="k">Sharpe</div></div><div class="metric"><div class="v neg">−26.0%</div><div class="k">Max DD</div></div><div class="metric"><div class="v ">58%</div><div class="k">Time invested</div></div>
     </div>
     <div class="foot"><span class="link-arrow">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></div>
    </div>
@@ -114,6 +127,39 @@
       <div class="metric"><div class="v pos">75%</div><div class="k">CAGR</div></div>
       <div class="metric"><div class="v">3.2</div><div class="k">Sharpe</div></div>
       <div class="metric"><div class="v neg">−16%</div><div class="k">Max DD</div></div>
+     </div>
+    </div>
+   </a>
+   <a class="card pcard" href="project/project_6.html">
+    <div class="thumb"><img src="assets/img/chart-orb.webp" alt="Opening-range breakout on active stocks equity curve" width="1600" height="1108" loading="lazy"></div>
+    <div class="body">
+     <div class="chips"><span class="chip">Intraday</span><span class="chip">NSE stocks</span></div>
+     <h3>Opening-range breakout on active stocks</h3>
+     <p>Trades the first breakout of the five heaviest-volume stocks each morning. Flat by the close.</p>
+     <div class="metrics three">
+      <div class="metric"><div class="v pos">79.5%</div><div class="k">CAGR</div></div><div class="metric"><div class="v ">3.14</div><div class="k">Sharpe</div></div><div class="metric"><div class="v neg">−13.3%</div><div class="k">Max DD</div></div>
+     </div>
+    </div>
+   </a>
+   <a class="card pcard" href="project/project_5.html">
+    <div class="thumb"><img src="assets/img/chart-trend.webp" alt="Nifty 15-minute trend following equity curve" width="1600" height="1371" loading="lazy"></div>
+    <div class="body">
+     <div class="chips"><span class="chip">Swing</span><span class="chip">NIFTY futures</span></div>
+     <h3>Nifty 15-minute trend following</h3>
+     <p>Long/short trend system with a volatility trailing stop. Usable on futures or options. Every year positive.</p>
+     <div class="metrics three">
+      <div class="metric"><div class="v pos">24.1%</div><div class="k">CAGR</div></div><div class="metric"><div class="v ">1.69</div><div class="k">Sharpe</div></div><div class="metric"><div class="v neg">−5.6%</div><div class="k">Max DD</div></div>
+     </div>
+    </div>
+   </a>
+   <a class="card pcard" href="project/project_7.html">
+    <div class="thumb"><img src="assets/img/chart-btst-stocks.webp" alt="Overnight BTST on liquid stocks equity curve" width="1276" height="790" loading="lazy"></div>
+    <div class="body">
+     <div class="chips"><span class="chip">Overnight</span><span class="chip">Stock basket</span></div>
+     <h3>Overnight BTST on liquid stocks</h3>
+     <p>Nifty trend timing, traded on the ten most liquid stocks. Buy afternoon, sell next open.</p>
+     <div class="metrics three">
+      <div class="metric"><div class="v pos">40.4%</div><div class="k">CAGR</div></div><div class="metric"><div class="v ">~3.1</div><div class="k">Sharpe</div></div><div class="metric"><div class="v neg">−9.9%</div><div class="k">Max DD</div></div>
      </div>
     </div>
    </a>
