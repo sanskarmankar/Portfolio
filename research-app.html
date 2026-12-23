@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research App | Sanskar Mankar</title>
+<meta name="description" content="A research platform for Indian index and stock strategies: backtests with an automatic look-ahead test, option pricing, dashboards, and an AI research agent. Live statistics from three strategies.">
+<meta name="theme-color" content="#0a0d13">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="research-app/research.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+ <div class="wrap">
+  <a class="brand" href="index.html"><b>Sanskar Mankar</b><span>Quant Researcher</span></a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav" class="nav" aria-label="Main">
+   <a href="project.html">Projects</a>
+   <a href="project/option-lab.html">Option Lab</a>
+   <a href="research-app.html" aria-current="page">Research App</a>
+   <a href="index.html#journey">Journey</a>
+   <a href="contact.html">Contact</a>
+   <a class="btn btn-primary btn-sm" href="Sanskar_Mankar_Quant_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+<div class="p-hero">
+ <div class="wrap">
+  <div class="chips" style="margin-bottom:16px"><span class="chip accent"><span class="dot"></span>Platform</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Claude Agent SDK</span><span class="chip">NSE · 1-minute data</span></div>
+  <h1>Research App</h1>
+  <p class="lead">One place to chart, backtest, price as options, compare and paper-trade strategies on 1-minute NSE data, with an AI research agent that writes and tests strategies for me. Below are the platform's own dashboards for six strategies, and a recorded agent session.</p>
+  <div class="facts"><span>Data <b>2018 – 2026, 1-minute</b></span><span>Coverage <b>~700 stocks, 5 indices, option chains</b></span><span>Strategies <b>20+ converted and verified</b></span><span>Code <b>~8,600 lines Python, ~2,300 JS</b></span></div>
+ </div>
+</div>
+
+<section style="padding-top:8px;padding-bottom:24px">
+ <div class="wrap">
+  <div class="stats two">
+   <div class="card"><h3>Engine</h3><dl>
+    <div class="row"><dt>Backtests</dt><dd>bar by bar, signal at close, fill at next open</dd></div>
+    <div class="row"><dt>Look-ahead test</dt><dd>every run repeated on history cut at 70%; results must be identical</dd></div>
+    <div class="row"><dt>Futures</dt><dd>signal on spot, fills on futures, roll basis removed</dd></div>
+    <div class="row"><dt>Options</dt><dd>multi-leg, real option-chain prices, charges, slippage</dd></div>
+    <div class="row"><dt>Stocks</dt><dd>baskets and portfolios with point-in-time universes</dd></div></dl></div>
+   <div class="card"><h3>Analysis</h3><dl>
+    <div class="row"><dt>Dashboard</dt><dd>Sharpe, Sortino, Calmar, drawdown, year and month tables</dd></div>
+    <div class="row"><dt>Combiner</dt><dd>combine strategies into one rupee book</dd></div>
+    <div class="row"><dt>Alpha check</dt><dd>market-neutral regression with Newey-West t-stats</dd></div>
+    <div class="row"><dt>Sizing</dt><dd>fixed lots or margin-based compounding</dd></div>
+    <div class="row"><dt>Paper trading</dt><dd>forward test on live bars</dd></div></dl></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:8px">
+ <div class="wrap">
+  <div class="section-head"><div><h2>Dashboards</h2><p>Exported from the app's stored runs (2018 – 2026 data). Statistics only; backtests, not live performance.</p></div></div>
+  <div class="ra-tabs" id="ra-tabs" role="tablist" aria-label="Strategies"></div>
+  <div id="ra-panels"></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="section-head"><div><h2>The research agent</h2><p>A chat built on the Claude Agent SDK. It has tools to read strategies, write a strategy file, run backtests, price options and query data. Every file it writes is committed to git as a version. Here it creates a simple opening-range breakout on NIFTY from one sentence.</p></div></div>
+  <div id="ra-chat"></div>
+  <div class="callout warn" style="margin-top:20px"><b>Reading the result</b>This demo strategy loses money, and the agent says so. That is the point: the platform tests ideas honestly, including the look-ahead check, and most ideas do not survive.</div>
+ </div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap">
+  <span>© 2026 Sanskar Mankar · Backtests are shown for research demonstration, not investment advice.</span>
+  <nav aria-label="Footer"><a href="project.html">Projects</a><a href="contact.html">Contact</a><a href="https://github.com/sanskarmankar" target="_blank" rel="noopener">GitHub</a><a href="Sanskar_Mankar_Quant_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+ </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+<script src="research-app/app.js" defer></script>
+</body>
+</html>

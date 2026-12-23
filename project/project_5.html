@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nifty 15-minute trend following on futures | Sanskar Mankar</title>
-<meta name="description" content="Long/short 15-minute trend-following system on Nifty futures: 24.1% CAGR, Sharpe 1.69 and a 5.6% max drawdown after costs, with a held-out test period. Also usable via options.">
+<meta name="description" content="Long/short 15-minute trend-following system on Nifty futures: 14.6% CAGR, Sharpe 1.47 and an 8.3% max drawdown after costs, with a held-out test period. Also usable via options.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Nifty 15-minute trend following on futures">
-<meta property="og:description" content="Long/short 15-minute trend-following system on Nifty futures: 24.1% CAGR, Sharpe 1.69 and a 5.6% max drawdown after costs, with a held-out test period. Also usable via options.">
+<meta property="og:description" content="Long/short 15-minute trend-following system on Nifty futures: 14.6% CAGR, Sharpe 1.47 and an 8.3% max drawdown after costs, with a held-out test period. Also usable via options.">
 <meta property="og:url" content="https://sanskarmankar.github.io/Portfolio/project/project_5.html">
 <meta property="og:image" content="https://sanskarmankar.github.io/Portfolio/assets/img/chart-trend.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,6 +27,7 @@
   <nav id="nav" class="nav" aria-label="Main">
    <a href="../project.html" aria-current="page">Projects</a>
    <a href="../project/option-lab.html">Option Lab</a>
+   <a href="../research-app.html">Research App</a>
    <a href="../index.html#journey">Journey</a>
    <a href="../contact.html">Contact</a>
    <a class="btn btn-primary btn-sm" href="../Sanskar_Mankar_Quant_Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -40,32 +41,32 @@
   <div class="chips" style="margin-bottom:16px"><span class="chip accent"><span class=dot></span>Swing · Long/Short</span><span class="chip">NIFTY 50 futures</span><span class="chip">Trend following</span></div>
   <h1>Nifty 15-minute trend following on futures</h1>
   <p class="lead">A systematic trend follower that only trades when Nifty breaks away from its recent average and lets a volatility-based trailing stop decide the exit. It sits in cash between trends and has never had a losing year.</p>
-  <div class="facts"><span>Instrument <b>NIFTY 50 futures</b></span><span>Style <b>Trend following, long and short</b></span><span>Bars <b>15 minutes</b></span><span>Period <b>2020 – 2026</b></span><span>Frequency <b>~8 trades / month</b></span></div>
+  <div class="facts"><span>Instrument <b>NIFTY 50 futures</b></span><span>Style <b>Trend following, long and short</b></span><span>Bars <b>15 minutes</b></span><span>Period <b>2018 – 2026</b></span><span>Frequency <b>~8 trades / month</b></span></div>
  </div>
 </div>
 
 <div class="wrap">
- <figure class="card figure"><img src="../assets/img/chart-trend.webp" alt="Equity curve of the Nifty 15-minute trend strategy with and without costs against Nifty buy and hold, with drawdown panels" width="1600" height="1371" fetchpriority="high"><figcaption>Growth of 1 with and without costs against Nifty buy and hold. Dotted line marks the held-out test period. Click to enlarge.</figcaption></figure>
- <div class="big-metrics"><div class="card"><div class="v pos">24.1%</div><div class="k">CAGR</div><div class="s">After costs</div></div><div class="card"><div class="v neg">−5.6%</div><div class="k">Max drawdown</div><div class="s">After costs</div></div><div class="card"><div class="v ">1.69</div><div class="k">Sharpe ratio</div><div class="s">6% risk-free rate</div></div><div class="card"><div class="v pos">314%</div><div class="k">Total return</div><div class="s">6.6 years</div></div></div>
+ <figure class="card figure"><img src="../assets/img/chart-trend.webp" alt="Equity curve and drawdown of the Nifty 15-minute trend strategy against Nifty buy and hold" width="1600" height="1371" fetchpriority="high"><figcaption>Growth of 1 after costs against Nifty buy and hold, with drawdown. Click to enlarge.</figcaption></figure>
+ <div class="big-metrics"><div class="card"><div class="v pos">14.6%</div><div class="k">CAGR</div><div class="s">After costs</div></div><div class="card"><div class="v neg">−8.3%</div><div class="k">Max drawdown</div><div class="s">After costs</div></div><div class="card"><div class="v ">1.47</div><div class="k">Sharpe ratio</div><div class="s">No risk-free deduction</div></div><div class="card"><div class="v pos">205%</div><div class="k">Total return</div><div class="s">8.2 years</div></div></div>
 </div>
 
 <section style="padding-bottom:40px">
  <div class="wrap two-col" style="align-items:start">
-  <div class="prose"><h2>Thesis</h2><p>Index trends are persistent enough to pay for the many small losses of a trend follower, as long as the exit lets winners run. Only about a third of trades win, but the average winner is nearly three times the average loser.</p><p>Position size is 1x notional with no leverage and no pyramiding. The system is in the market on about 60% of days and earns the cash rate on the rest.</p></div>
-  <div class="prose"><h2>Held-out test</h2><ul><li><b>Parameters chosen on 2020 – 2023 only.</b> 2024 to mid-2026 was held out.</li><li><b>Held-out result:</b> 19.5% CAGR, Sharpe 1.47, max drawdown −4.3%, after costs.</li><li><b>Every calendar year positive,</b> 2020 to 2026. The weakest was 2023 at +9.6%.</li><li><b>Plan on less:</b> the full-period Sharpe is optimistic, so I plan on roughly 1.0 – 1.4 live.</li></ul></div>
+  <div class="prose"><h2>Thesis</h2><p>Index trends are persistent enough to pay for the many small losses of a trend follower, as long as the exit lets winners run. Only about 37% of trades win, but the average winner is about two and a half times the average loser.</p><p>Position size is 1x notional with no leverage and no pyramiding. The system is in the market on about 45% of calendar days and sits in cash the rest of the time (no interest is assumed on idle cash).</p></div>
+  <div class="prose"><h2>Held-out test</h2><ul><li><b>Rules fixed before this re-test.</b> Re-run on 2018 – 2026 data and reported split at January 2024.</li><li><b>2024 onward:</b> 11.5% CAGR, Sharpe 1.37, max drawdown −4.9%, after costs.</li><li><b>Every calendar year positive,</b> 2018 to 2026. The weakest was 2023 at +2.1%.</li><li><b>Plan on less:</b> the full-period Sharpe is optimistic, so I plan on roughly 1.0 – 1.4 live.</li></ul></div>
  </div>
 </section>
 
 <section style="padding-top:0;padding-bottom:40px">
  <div class="wrap">
-  <div class="card panel"><h3>How it can be traded</h3><p>The signal does not care what instrument carries it. I backtested it on <b>Nifty futures</b>. The same entries and exits can be expressed as <b>long call or put options</b> in the signal direction, or as <b>debit spreads</b> to cap the premium paid and cut theta. The only real difference between the three is cost: this edge is thin per trade (+0.17% on average), so the cheapest way to carry the position wins. At 2x costs the Sharpe falls from 1.69 to 1.13, and at 3x to 0.61. Options and spreads were not backtested here.</p></div>
+  <div class="card panel"><h3>How it can be traded</h3><p>The signal does not care what instrument carries it. I backtested it on <b>Nifty futures</b>. The same entries and exits can be expressed as <b>long call or put options</b> in the signal direction, or as <b>debit spreads</b> to cap the premium paid and cut theta. The only real difference between the three is cost: this edge is thin per trade (+0.14% on average), so the cheapest way to carry the position wins. At 2x costs the Sharpe falls from 1.47 to about 0.88, and at 3x to about 0.33. Options and spreads were not backtested here.</p></div>
  </div>
 </section>
 
 <section style="padding-top:0">
  <div class="wrap">
-  <div class="section-head"><div><h2>Full statistics</h2><p>Backtest figures, net of 0.025% per side, overnight carry and expiry roll. Not live performance.</p></div></div>
-  <div class="stats "><div class="card"><h3>Performance</h3><dl><div class="row"><dt>CAGR</dt><dd>24.11%</dd></div><div class="row"><dt>Total return</dt><dd>314.2%</dd></div><div class="row"><dt>Sharpe</dt><dd>1.69</dd></div><div class="row"><dt>Sortino</dt><dd>2.85</dd></div><div class="row"><dt>Calmar</dt><dd>4.34</dd></div><div class="row"><dt>Max drawdown</dt><dd>−5.56%</dd></div></dl></div><div class="card"><h3>Trade efficiency</h3><dl><div class="row"><dt>Trades</dt><dd>647</dd></div><div class="row"><dt>Per month</dt><dd>8.2</dd></div><div class="row"><dt>Win rate</dt><dd>36.2%</dd></div><div class="row"><dt>Payoff ratio</dt><dd>2.83</dd></div><div class="row"><dt>Profit factor</dt><dd>1.60</dd></div><div class="row"><dt>Average trade</dt><dd>+0.166%</dd></div></dl></div><div class="card"><h3>Cost sensitivity</h3><dl><div class="row"><dt>Base</dt><dd>24.1% CAGR · Sharpe 1.69</dd></div><div class="row"><dt>2x costs</dt><dd>18.0% CAGR · Sharpe 1.13</dd></div><div class="row"><dt>3x costs</dt><dd>12.3% CAGR · Sharpe 0.61</dd></div><div class="row"><dt>Without costs</dt><dd>31.0% CAGR · Sharpe 2.30</dd></div><div class="row"><dt>Nifty buy and hold</dt><dd>11.1% CAGR · −38.2% DD</dd></div></dl></div></div>
+  <div class="section-head"><div><h2>Full statistics</h2><p>Backtest figures, net of 0.025% per side and the cost of rolling contracts. Not live performance.</p></div></div>
+  <div class="stats "><div class="card"><h3>Performance</h3><dl><div class="row"><dt>CAGR</dt><dd>14.58%</dd></div><div class="row"><dt>Total return</dt><dd>204.5%</dd></div><div class="row"><dt>Sharpe</dt><dd>1.47</dd></div><div class="row"><dt>Sortino</dt><dd>1.98</dd></div><div class="row"><dt>Calmar</dt><dd>1.75</dd></div><div class="row"><dt>Max drawdown</dt><dd>−8.34%</dd></div></dl></div><div class="card"><h3>Trade efficiency</h3><dl><div class="row"><dt>Trades</dt><dd>827</dd></div><div class="row"><dt>Per month</dt><dd>8.4</dd></div><div class="row"><dt>Win rate</dt><dd>37.0%</dd></div><div class="row"><dt>Payoff ratio</dt><dd>2.47</dd></div><div class="row"><dt>Profit factor</dt><dd>1.45</dd></div><div class="row"><dt>Average trade</dt><dd>+0.141%</dd></div></dl></div><div class="card"><h3>Cost sensitivity</h3><dl><div class="row"><dt>Base</dt><dd>14.6% CAGR · Sharpe 1.47</dd></div><div class="row"><dt>2x costs</dt><dd>~8.8% CAGR · Sharpe 0.88</dd></div><div class="row"><dt>3x costs</dt><dd>~2.9% CAGR · Sharpe 0.33</dd></div><div class="row"><dt>Without costs</dt><dd>~21.4% CAGR · Sharpe 2.08</dd></div><div class="row"><dt>Nifty buy and hold</dt><dd>11.7% CAGR · −38.2% DD</dd></div></dl></div></div>
   <div style="margin-top:48px"><div class="pager"><a class="card" href="project_3.html"><small>← Previous</small><b>Hawkes volatility breakout on BTC</b></a><a class="card next" href="project_6.html"><small>Next →</small><b>Opening-range breakout on the most active stocks</b></a></div></div>
  </div>
 </section>
